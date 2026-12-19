@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#09090d"><meta name="description" content="MovieZone — discover movies, explore collections and watch licensed films online.">
+  <title>MovieZone — Your Cinema, Your Zone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="MovieZone home"><span class="brand-mark">M</span><span>movie<span class="brand-red">zone</span></span></a>
+    <nav class="desktop-nav"><a class="active" href="#home">Home</a><a href="#movies">Movies</a><a href="#series">Series</a><a href="#collections">Collections</a></nav>
+    <div class="top-actions"><label class="search-box"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg><input id="searchInput" type="search" placeholder="Search movies..." autocomplete="off"></label><a class="avatar" href="admin.html" aria-label="Admin dashboard" title="Admin dashboard">A</a><button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button></div>
+  </header>
+  <main id="home">
+    <section class="hero" aria-label="Featured title">
+      <div class="hero-backdrop"></div><div class="hero-shade"></div>
+      <div class="hero-content"><div class="eyebrow"><span class="live-dot"></span> MOVIEZONE SPOTLIGHT <span class="eyebrow-line"></span> FEATURED PICK</div>
+        <h1>Stories that<br><em>stay with you.</em></h1><p class="hero-copy">Discover unforgettable cinema, handpicked collections and the next film you’ll love.</p>
+        <div class="hero-meta"><span>FEATURED COLLECTION</span><span class="meta-sep">•</span><span>DRAMA · ADVENTURE · THRILLER</span></div>
+        <div class="hero-buttons"><button class="primary-btn" id="exploreBtn"><span>Explore movies</span><span>↗</span></button><a class="text-btn" href="#collections">Browse collections <span>→</span></a></div>
+      </div><div class="hero-index"><b>01</b><span></span> 04</div><div class="hero-note">YOUR CINEMA. YOUR ZONE.</div>
+    </section>
+    <section class="content-section" id="movies">
+      <div class="section-heading"><div><div class="section-kicker">FIND YOUR NEXT WATCH</div><h2>Explore <span>movies</span></h2></div><a class="view-all" href="#movies">View all <span>↗</span></a></div>
+      <div class="filter-row" id="filters"><button class="filter active" data-filter="All">All titles</button><button class="filter" data-filter="Action">Action</button><button class="filter" data-filter="Drama">Drama</button><button class="filter" data-filter="Thriller">Thriller</button><button class="filter" data-filter="Adventure">Adventure</button><button class="filter" data-filter="Comedy">Comedy</button></div>
+      <div class="movie-grid" id="movieGrid"></div>
+    </section>
+    <section class="collections" id="collections"><div class="section-heading"><div><div class="section-kicker">CURATED FOR EVERY MOOD</div><h2>Choose your <span>world</span></h2></div></div><div class="collection-grid">
+      <button class="collection-card collection-action" data-collection="Action"><span class="collection-number">01 / HIGH ENERGY</span><strong>Action<br>central</strong><span class="collection-cta">Explore collection ↗</span></button>
+      <button class="collection-card collection-drama" data-collection="Drama"><span class="collection-number">02 / BIG FEELINGS</span><strong>Drama<br>stories</strong><span class="collection-cta">Explore collection ↗</span></button>
+      <button class="collection-card collection-thriller" data-collection="Thriller"><span class="collection-number">03 / EDGE OF SEAT</span><strong>Thriller<br>zone</strong><span class="collection-cta">Explore collection ↗</span></button>
+    </div></section>
+    <section class="series-strip" id="series"><div><div class="section-kicker">MORE TO DISCOVER</div><h2>One place. <span>Endless stories.</span></h2><p>Explore films and series across genres, languages and moods.</p></div><a href="#movies" class="outline-btn">Discover the library ↗</a></section>
+  </main>
+  <footer><a class="brand footer-brand" href="#home"><span class="brand-mark">M</span><span>movie<span class="brand-red">zone</span></span></a><span>© 2026 MovieZone. All rights reserved.</span><div><a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy</a></div><p class="legal-note">MovieZone is a discovery and streaming interface for content that is owned, licensed or otherwise authorised for distribution. No unauthorised movie files or third-party streams are provided.</p></footer>
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true"><section class="movie-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="close-modal" id="closeModal" aria-label="Close">×</button><div class="modal-art" id="modalArt"></div><div class="modal-body"><div class="section-kicker" id="modalKicker">MOVIEZONE TITLE</div><h2 id="modalTitle">Movie title</h2><div class="modal-meta" id="modalMeta"></div><p id="modalDescription"></p><div class="modal-actions"><button class="primary-btn" id="watchBtn">▶ Watch now</button><button class="outline-btn" id="downloadBtn">↓ Download</button><button class="outline-btn" id="saveBtn">＋ My list</button></div><div class="source-hint" id="sourceHint">Streaming is available for authorised content only.</div></div></section></div>
+  <div class="toast" id="toast"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body></html>
