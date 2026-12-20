@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090d">
+<meta name="description" content="View movie information, language, genres and authorised viewing options on MovieZone.">
+<meta property="og:site_name" content="MovieZone"><meta property="og:type" content="video.movie">
+<meta property="og:title" content="Movie details | MovieZone"><meta property="og:description" content="Discover this title on MovieZone.">
+<meta name="twitter:card" content="summary_large_image">
+<title>Movie details | MovieZone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">M</span><span>movie<span class="brand-red">zone</span></span></a><nav class="desktop-nav"><a href="index.html#home">Home</a><a href="index.html#movies">Movies</a><a href="index.html#collections">Collections</a></nav><div class="top-actions"><a class="outline-btn" href="index.html#movies">← All movies</a></div></header>
+<main class="detail-page" id="detailPage">
+<div class="detail-loading" id="detailStatus">Loading movie details…</div>
+<article class="detail-layout hidden" id="detailContent">
+<div class="detail-poster-wrap"><img class="detail-poster" id="detailPoster" alt=""><span class="detail-poster-fallback" id="posterFallback"></span></div>
+<div class="detail-copy"><div class="section-kicker" id="detailCategory">MOVIEZONE TITLE</div><h1 id="detailTitle">Movie title</h1><div class="detail-meta" id="detailMeta"></div><p class="detail-description" id="detailSynopsis"></p><div class="detail-tags" id="detailTags"></div>
+<div class="detail-actions"><button class="primary-btn" id="watchButton">▶ Watch now</button><button class="outline-btn" id="downloadButton">↓ Download</button><button class="outline-btn" id="saveButton">＋ My list</button><button class="outline-btn" id="shareButton">↗ Share</button></div>
+<p class="detail-source-note" id="detailSourceNote">Viewing options are available for authorised content only.</p>
+</div></article>
+<section class="detail-player-wrap hidden" id="playerWrap"><div class="detail-player-head"><h2 id="playerHeading">Now playing</h2><button class="outline-btn" id="closePlayer">Close player ×</button></div><div id="playerMount"></div></section>
+</main>
+<footer><a class="brand footer-brand" href="index.html"><span class="brand-mark">M</span><span>movie<span class="brand-red">zone</span></span></a><span>© 2026 MovieZone. All rights reserved.</span><p class="legal-note">MovieZone lists and streams only content that is owned, licensed or otherwise authorised for distribution.</p></footer>
+<div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="movie.js"></script>
+</body></html>
