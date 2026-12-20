@@ -1,5 +1,6 @@
 {
   "rewrites": [
+    { "source": "/movie/:slug", "destination": "/movie.html?slug=:slug" },
     { "source": "/sitemap.xml", "destination": "/api/sitemap" }
   ]
 }
