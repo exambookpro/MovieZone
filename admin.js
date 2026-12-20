@@ -9,7 +9,7 @@ async function showDashboard(user){currentUser=user;const {data:profile,error}=a
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();status('loginStatus','Signing in...');const {data,error}=await sb.auth.signInWithPassword({email:$('email').value,password:$('password').value});if(error){status('loginStatus',error.message);return;}await showDashboard(data.user);});
 $('logoutBtn').addEventListener('click',async()=>{await sb.auth.signOut();location.reload()});
 $('title').addEventListener('input',()=>{if(!$('movieId').value)$('slug').value=slugify($('title').value)});
-function clearSourceForm(){ $('sourceId').value='';$('sourceUrl').value='';$('sourceLabel').value='';$('sourceType').value='mp4';$('sourceFormMode').textContent='Add a new source';}
+function clearSourceForm(){ $('sourceId').value='';$('sourceUrl').value='';$('sourceLabel').value='';$('sourceType').value='mp4';$('sourceQuality').value='';$('sourceLanguage').value='';$('sourceActive').checked=true;$('sourceFormMode').textContent='Add a new source';}
 function resetMovieForm(){ $('movieForm').reset();$('movieId').value='';clearSourceForm();$('sourceList').innerHTML='<p class="admin-note">Save or select a movie to manage its sources.</p>';status('saveStatus','');}
 $('resetBtn').addEventListener('click',resetMovieForm);
 $('newSourceBtn').addEventListener('click',()=>{clearSourceForm();status('sourceStatus','Ready to add a new source.');});
@@ -27,7 +27,7 @@ $('movieForm').addEventListener('submit',async e=>{
  const res=movieId?await sb.from('movies').update(payload).eq('id',movieId).select().single():await sb.from('movies').insert(payload).select().single();
  if(res.error){status('saveStatus',res.error.message);return;}movieId=res.data.id;$('movieId').value=movieId;
  if(validatedUrl){
-  const source={movie_id:movieId,label:$('sourceLabel').value.trim()||'Default',source_type:$('sourceType').value,source_url:validatedUrl,quality:$('quality').value.split(',')[0]?.trim()||null,language:$('language').value.trim()||null,is_active:true};
+  const source={movie_id:movieId,label:$('sourceLabel').value.trim()||'Default',source_type:$('sourceType').value,source_url:validatedUrl,quality:$('sourceQuality').value.trim()||null,language:$('sourceLanguage').value.trim()||null,is_active:$('sourceActive').checked};
   const sourceId=$('sourceId').value;
   const sr=sourceId?await sb.from('movie_sources').update(source).eq('id',sourceId):await sb.from('movie_sources').insert(source);
   if(sr.error){status('saveStatus',`Movie saved, but source failed: ${sr.error.message}`);return;}
@@ -38,7 +38,7 @@ $('movieForm').addEventListener('submit',async e=>{
 async function loadMovieSources(movieId){
  const {data,error}=await sb.from('movie_sources').select('id,label,source_type,source_url,quality,language,is_active').eq('movie_id',movieId).order('created_at',{ascending:true});
  if(error){$('sourceList').textContent=error.message;return;}
- $('sourceList').innerHTML=(data||[]).map(s=>`<div class="admin-item"><div><strong>${esc(s.label||'Untitled source')}</strong><small>${esc(s.source_type.toUpperCase())} · ${esc(s.quality||'Quality not set')} · ${s.is_active?'Active':'Inactive'}</small></div><div class="admin-row"><button type="button" class="admin-btn secondary" data-source-edit="${s.id}">Edit</button><button type="button" class="admin-btn danger" data-source-delete="${s.id}">Delete</button></div></div>`).join('')||'<p class="admin-note">No sources added for this title yet.</p>';
+ $('sourceList').innerHTML=(data||[]).map(s=>`<div class="admin-item"><div><strong>${esc(s.label||'Untitled source')}</strong><small>${esc(s.source_type.toUpperCase())} · ${esc(s.quality||'Quality not set')} · ${esc(s.language||'Language not set')} · ${s.is_active?'Active':'Inactive'}</small></div><div class="admin-row"><button type="button" class="admin-btn secondary" data-source-edit="${s.id}">Edit</button><button type="button" class="admin-btn danger" data-source-delete="${s.id}">Delete</button></div></div>`).join('')||'<p class="admin-note">No sources added for this title yet.</p>';
 }
 async function loadAdminMovies(){const {data,error}=await sb.from('movies').select('id,title,category,is_published,release_year').order('created_at',{ascending:false});if(error){$('adminMovieList').textContent=error.message;return;}$('adminMovieList').innerHTML=(data||[]).map(m=>`<div class="admin-item"><div><strong>${esc(m.title)}</strong><small>${esc(m.category)} · ${m.release_year||'Year not set'} · ${m.is_published?'Published':'Draft'}</small></div><div class="admin-row"><button type="button" class="admin-btn secondary" data-edit="${m.id}">Edit</button><button type="button" class="admin-btn danger" data-delete="${m.id}">Delete</button></div></div>`).join('')||'<p class="admin-note">No movies added yet.</p>';}
 $('adminMovieList').addEventListener('click',async e=>{
@@ -48,7 +48,7 @@ $('adminMovieList').addEventListener('click',async e=>{
 });
 $('sourceList').addEventListener('click',async e=>{
  const edit=e.target.closest('[data-source-edit]')?.dataset.sourceEdit,del=e.target.closest('[data-source-delete]')?.dataset.sourceDelete;
- if(edit){const {data:s,error}=await sb.from('movie_sources').select('*').eq('id',edit).single();if(error||!s){status('sourceStatus',error?.message||'Source not found.');return;}$('sourceId').value=s.id;$('sourceLabel').value=s.label||'';$('sourceType').value=s.source_type;$('sourceUrl').value=s.source_url;$('sourceFormMode').textContent='Editing selected source';status('sourceStatus','Update source details, then click Save movie.');}
+ if(edit){const {data:s,error}=await sb.from('movie_sources').select('*').eq('id',edit).single();if(error||!s){status('sourceStatus',error?.message||'Source not found.');return;}$('sourceId').value=s.id;$('sourceLabel').value=s.label||'';$('sourceType').value=s.source_type;$('sourceUrl').value=s.source_url;$('sourceQuality').value=s.quality||'';$('sourceLanguage').value=s.language||'';$('sourceActive').checked=!!s.is_active;$('sourceFormMode').textContent='Editing selected source';status('sourceStatus','Update source details, then click Save movie.');}
  if(del&&confirm('Delete this source?')){const {error}=await sb.from('movie_sources').delete().eq('id',del);status('sourceStatus',error?error.message:'Source deleted.');if($('sourceId').value===del)clearSourceForm();if($('movieId').value)await loadMovieSources($('movieId').value);}
 });
 checkSession();
