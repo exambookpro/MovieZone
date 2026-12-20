@@ -29,7 +29,7 @@ module.exports = async function sitemap(req, res) {
     const entries = [
       { loc: SITE_URL + '/', lastmod: new Date().toISOString() },
       ...movies.filter(movie => movie.slug).map(movie => ({
-        loc: SITE_URL + '/movie.html?slug=' + encodeURIComponent(movie.slug),
+        loc: SITE_URL + '/movie/' + encodeURIComponent(movie.slug),
         lastmod: movie.updated_at || null
       }))
     ];
