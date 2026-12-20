@@ -13,7 +13,8 @@
   <header class="topbar">
     <a class="brand" href="#home" aria-label="MovieZone home"><span class="brand-mark">M</span><span>movie<span class="brand-red">zone</span></span></a>
     <nav class="desktop-nav"><a class="active" href="#home">Home</a><a href="#movies">Movies</a><a href="#series">Series</a><a href="#collections">Collections</a></nav>
-    <div class="top-actions"><label class="search-box"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg><input id="searchInput" type="search" placeholder="Search movies..." autocomplete="off"></label><a class="avatar" href="admin.html" aria-label="Admin dashboard" title="Admin dashboard">A</a><button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button></div>
+    <div class="top-actions"><label class="search-box"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg><input id="searchInput" type="search" placeholder="Search movies..." autocomplete="off"></label><a class="avatar" href="admin.html" aria-label="Admin dashboard" title="Admin dashboard">A</a><button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">☰</button></div>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation" hidden><a href="#home">Home</a><a href="#movies">Movies</a><a href="#series">Series</a><a href="#collections">Collections</a><a href="admin.html">Admin dashboard</a></nav>
   </header>
   <main id="home">
     <section class="hero" aria-label="Featured title">
